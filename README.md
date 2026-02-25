@@ -1,6 +1,6 @@
 # ARM Assembly Shell - CO1020
 
-A functional and interactive command-line shell implemented entirely in **ARM Assembly**. This project was developed as part of the **CO1020: Computer Architecture and Organization** course at the **University of Peradeniya**, Faculty of Engineering.
+A functional and interactive command-line shell implemented entirely in **ARM Assembly**. This project was developed as part of the **CO1020: Computer Systems Programming** course at the **University of Peradeniya**, Faculty of Engineering.
 
 ## 🚀 Overview
 
