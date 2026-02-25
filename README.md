@@ -53,7 +53,7 @@ gcc -o shell shell.o
 ## 🎓 Academic Context
 - **Institution**: University of Peradeniya
 - **Faculty**: Faculty of Engineering
-- **Course**: CO1020 - Computer Architecture and Organization
+- **Course**: CO1020 - Computer Systems Programming
 - **Semester**: Second Semester
 
 ---
