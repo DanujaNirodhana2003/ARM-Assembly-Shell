@@ -28,26 +28,31 @@ The most technically complex feature of this shell is the **Pseudo-Random Number
 
 ---
 
-## 🛠️ Getting Started
+## ⚙️ Compilation & Usage
 
-### Prerequisites
-- An ARM-based system or an emulator (like QEMU).
-- `as` (GNU Assembler) and `gcc` (for linking and C-library functions like `ctime`).
+This project is written for ARM architecture. If you are on an x86/Windows system, you can use the ARM cross-compiler and QEMU emulator.
+
+### Prerequisites (Ubuntu/WSL)
+```bash
+sudo apt update
+sudo apt install -y gcc-arm-linux-gnueabihf qemu-user
+```
 
 ### Compilation
 To compile the shell, run the following commands:
 
 ```bash
 # Assemble the source file
-as -o shell.o shell.s
+arm-linux-gnueabihf-as -o shell.o shell.s
 
-# Link to create the executable
-gcc -o shell shell.o
+# Link to create the executable (using -static for the emulator)
+arm-linux-gnueabihf-gcc -static -o shell shell.o
 ```
 
 ### Running the Shell
 ```bash
-./shell
+# Run using the QEMU emulator
+qemu-arm ./shell
 ```
 
 ## 🎓 Academic Context
