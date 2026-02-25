@@ -6,28 +6,25 @@ A functional and interactive command-line shell implemented entirely in **ARM As
 
 This custom shell provides a set of essential commands to interact with the system at a low level. It demonstrates core assembly concepts such as system calls (SVC), memory management, string manipulation, and control flow.
 
-## ✨ Features
+## ✨ Core Features
 
-- **Standard Commands**:
-  - `hello`: A classic greeting to verify execution.
-  - `time`: Displays the current system time.
-  - `clear`: Refreshes the terminal screen using ANSI escape codes.
-  - `help`: Interactive command guide.
-  - `exit`: Gracefully terminates the shell environment.
+The shell supports a variety of commands, each demonstrating different low-level programming techniques:
 
-- **Interactive Shell Loop**: Handles user input strings, parses commands, and executes corresponding subroutines.
+- **`hello`**: A simple command that prints a greeting. It demonstrates direct memory addressing and the standard output system call.
+- **`time`**: Retrieves and displays the current system time by interfacing with the OS `time()` and `ctime()` functions.
+- **`clear`**: Refreshes the terminal screen using ANSI escape sequences (`\033[2J\033[H`), showcasing direct control over terminal behavior.
+- **`help`**: Displays a detailed list of available commands in a formatted table.
+- **`exit`**: Gracefully terminates the shell process using the `exit` system call (SVC 1).
 
 ---
 
-## 🎲 Featured: High-Entropy Random Number Generator
+## 🎲 Featured: Smart Random Number Generator
 
-The most advanced feature of this shell is its **Pseudo-Random Number Generator (PRNG)**. Unlike simple linear congruential generators, this implementation leverages **System Entropy** for high randomness.
+The most technically complex feature of this shell is the **Pseudo-Random Number Generator (PRNG)**. It goes beyond simple math to provide "smarter" randomness:
 
-### How it Works:
-1. **Dynamic Seeding**: The generator uses `gettimeofday` (System Call 78) to fetch high-resolution time data (seconds and microseconds).
-2. **Entropy Extraction**: It extracts the microsecond component, which varies significantly between executions.
-3. **Complexity via Delay**: To prevent sequential numbers from being identical, the code implements a `nanosleep` (System Call 162) between digit generations, ensuring a new time-base for every iteration.
-4. **Digit-by-Digit Synthesis**: Users can specify the number of digits (`rand {N}`), and the shell carefully synthesizes a multi-digit number using modular arithmetic and scaling.
+- **Entropy-Driven Seeding**: Rather than using a static seed, it calls `gettimeofday` (SVC 78) to fetch high-resolution microseconds, ensuring a different starting point every time.
+- **Execution Jitter**: It uses `nanosleep` (SVC 162) to introduce a tiny delay between digit calculations. This ensures that even rapid-fire command execution doesn't result in the same time-based numbers.
+- **Custom Scalability**: Supports user-defined length with the `rand {N}` command, synthesizing multi-digit numbers through custom division and modulo subroutines.
 
 ---
 
@@ -35,11 +32,10 @@ The most advanced feature of this shell is its **Pseudo-Random Number Generator 
 
 ### Prerequisites
 - An ARM-based system or an emulator (like QEMU).
-- `as` (GNU Assembler) or `gcc`.
-- `ld` (GNU Linker).
+- `as` (GNU Assembler) and `gcc` (for linking and C-library functions like `ctime`).
 
 ### Compilation
-To compile the shell, run the following commands in your terminal:
+To compile the shell, run the following commands:
 
 ```bash
 # Assemble the source file
